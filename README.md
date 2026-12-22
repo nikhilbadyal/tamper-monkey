@@ -4,9 +4,9 @@ Userscripts for [Tampermonkey](https://www.tampermonkey.net/).
 
 | Script | Site | What it does |
 |---|---|---|
-| [yes-bank-paste-autofill.user.js](yes-bank-paste-autofill.user.js) | `yesonline.yes.bank.in` | Allows paste and password manager autofill on the login page |
-| [hdfc-bank-allow-paste.user.js](hdfc-bank-allow-paste.user.js) | `now.hdfc.bank.in` | Allows paste on the login page |
-| [icici-bank-allow-paste.user.js](icici-bank-allow-paste.user.js) | `retailnetbanking.icici.bank.in` | Allows paste in the login password field |
+| [yes-bank-paste-autofill.user.js](yes-bank-paste-autofill.user.js) | `yesonline.yes.bank.in` | Allows paste and password manager autofill on the login page, and right-click |
+| [hdfc-bank-allow-paste.user.js](hdfc-bank-allow-paste.user.js) | `now.hdfc.bank.in` | Allows paste on the login page, and right-click |
+| [icici-bank-allow-paste.user.js](icici-bank-allow-paste.user.js) | `retailnetbanking.icici.bank.in` | Allows paste in the login password field, and right-click |
 
 ## Install
 
@@ -16,6 +16,14 @@ Userscripts for [Tampermonkey](https://www.tampermonkey.net/).
    - turn on **Allow User Scripts** (some versions need **Developer mode** instead)
    - under **Site access**, allow the bank's site: `https://yesonline.yes.bank.in/*`, `https://now.hdfc.bank.in/*` or `https://retailnetbanking.icici.bank.in/*`
 4. Reload the login page. The script should be listed in the Tampermonkey menu.
+
+## Updating
+
+The scripts have no auto-update link, so a change here never alters what runs on your bank's page by itself. To update, open the raw script again and confirm the update in Tampermonkey.
+
+## Right-click
+
+All three banks cancel the browser's right-click menu across the whole page. Each script stops the `contextmenu` event before the page's code sees it, so the normal menu opens.
 
 ## Yes Bank: allow paste and autofill
 

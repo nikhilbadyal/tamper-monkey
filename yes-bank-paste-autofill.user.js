@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Yes Bank: allow paste and autofill
-// @version      1.0.0
-// @description  Allows paste and password manager autofill on the Yes Bank net banking login page
+// @version      1.1.0
+// @description  Allows paste, password manager autofill and right-click on Yes Bank net banking
 // @match        https://yesonline.yes.bank.in/*
 // @run-at       document-start
 // @grant        none
@@ -38,4 +38,7 @@
   addEventListener('change', e => {
     if (busy && e.target.id === P) e.stopImmediatePropagation();
   }, true);
+
+  // The page cancels the right-click menu everywhere; stop the event before it gets there.
+  addEventListener('contextmenu', e => e.stopImmediatePropagation(), true);
 })();

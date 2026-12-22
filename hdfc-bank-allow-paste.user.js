@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         HDFC Bank: allow paste
-// @version      1.0.0
-// @description  Allows paste in the User ID and password fields on the HDFC net banking login page
+// @version      1.1.0
+// @description  Allows paste in the login fields and right-click on HDFC net banking
 // @match        https://now.hdfc.bank.in/*
 // @run-at       document-start
 // @grant        none
@@ -12,4 +12,7 @@
   addEventListener('paste', e => {
     if (e.target.closest?.('#kc-form-login #username, #kc-form-login #password')) e.preventDefault = () => {};
   }, true);
+
+  // The page cancels the right-click menu everywhere; stop the event before it gets there.
+  addEventListener('contextmenu', e => e.stopImmediatePropagation(), true);
 })();
