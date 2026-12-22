@@ -5,6 +5,16 @@ Userscripts for [Tampermonkey](https://www.tampermonkey.net/).
 | Script | Site | What it does |
 |---|---|---|
 | [yes-bank-paste-autofill.user.js](yes-bank-paste-autofill.user.js) | `yesonline.yes.bank.in` | Allows paste and password manager autofill on the login page |
+| [hdfc-bank-allow-paste.user.js](hdfc-bank-allow-paste.user.js) | `now.hdfc.bank.in` | Allows paste on the login page |
+
+## Install
+
+1. Install [Tampermonkey](https://www.tampermonkey.net/).
+2. Open the raw script for [Yes Bank](https://raw.githubusercontent.com/nikhilbadyal/tamper-monkey/main/yes-bank-paste-autofill.user.js) or [HDFC Bank](https://raw.githubusercontent.com/nikhilbadyal/tamper-monkey/main/hdfc-bank-allow-paste.user.js) and click **Install**. If the prompt doesn't appear, create a new script in the Tampermonkey dashboard, delete the template and paste the code in.
+3. In Chrome or Brave, open the extensions page, go to Tampermonkey → **Details**, and:
+   - turn on **Allow User Scripts** (some versions need **Developer mode** instead)
+   - under **Site access**, allow the bank's site: `https://yesonline.yes.bank.in/*` or `https://now.hdfc.bank.in/*`
+4. Reload the login page. The script should be listed in the Tampermonkey menu.
 
 ## Yes Bank: allow paste and autofill
 
@@ -22,15 +32,6 @@ The Yes Bank net banking login page breaks password managers in two ways:
 
 The script makes no network requests, stores nothing, and never submits the form. It runs only on `https://yesonline.yes.bank.in/*`.
 
-### Install
-
-1. Install [Tampermonkey](https://www.tampermonkey.net/).
-2. Open the [raw script](https://raw.githubusercontent.com/nikhilbadyal/tamper-monkey/main/yes-bank-paste-autofill.user.js) and click **Install**. If the prompt doesn't appear, create a new script in the Tampermonkey dashboard, delete the template and paste the code in.
-3. In Chrome or Brave, open the extensions page, go to Tampermonkey → **Details**, and:
-   - turn on **Allow User Scripts** (some versions need **Developer mode** instead)
-   - under **Site access**, allow `https://yesonline.yes.bank.in/*`
-4. Reload the login page. The script should be listed in the Tampermonkey menu.
-
 ### Usage
 
 1. Fill or paste your Login ID and password.
@@ -44,7 +45,7 @@ Keep the eye icon off while filling.
 
 | Symptom | Fix |
 |---|---|
-| Menu says "Tampermonkey has no access to this page" | Allow the site under **Site access** (step 3) |
+| Menu says "Tampermonkey has no access to this page" | Allow the site under **Site access** (install step 3) |
 | Script is not listed in the menu | Check it is enabled and **Allow User Scripts** is on, then reload |
 | Password is incomplete | Turn the eye icon off, clear the field, fill again and wait before switching tabs |
 | It stopped working after a bank update | The script depends on the field IDs `login_username\|input` and `login_password\|input`, which may have changed |
@@ -53,6 +54,26 @@ Keep the eye icon off while filling.
 
 Checked in Brave in December 2026 using dummy text and simulated autofill events, without submitting the form.
 
+## HDFC Bank: allow paste
+
+### The problem
+
+The HDFC net banking login page cancels every paste into the User ID and password fields by calling `preventDefault()` on the paste event. Unlike Yes Bank, it does not corrupt values that are filled all at once.
+
+### How the script fixes it
+
+It turns that `preventDefault()` call into a no-op for paste events on those two fields. The event still reaches the page's other listeners. OTP, card and password reset fields are left alone.
+
+The script makes no network requests, stores nothing, and never submits the form.
+
+### Usage
+
+Paste or autofill as usual. Pick the **Personal Banking** or **Credit Cards/Loans Only** tab first, because switching tabs clears both fields.
+
+### Testing status
+
+Checked in Brave in December 2026 using simulated paste and autofill events with dummy text, without submitting the form.
+
 ## Disclaimer
 
-This is an unofficial project, not affiliated with or endorsed by Yes Bank. Read the code before running any script on a banking site, and use it at your own risk.
+This is an unofficial project, not affiliated with or endorsed by Yes Bank or HDFC Bank. Read the code before running any script on a banking site, and use it at your own risk.
