@@ -1,0 +1,58 @@
+# tamper-monkey
+
+Userscripts for [Tampermonkey](https://www.tampermonkey.net/).
+
+| Script | Site | What it does |
+|---|---|---|
+| [yes-bank-paste-autofill.user.js](yes-bank-paste-autofill.user.js) | `yesonline.yes.bank.in` | Allows paste and password manager autofill on the login page |
+
+## Yes Bank: allow paste and autofill
+
+### The problem
+
+The Yes Bank net banking login page breaks password managers in two ways:
+
+1. **Paste is blocked.** The Login ID and password fields have `onpaste="return!1"`, which cancels every paste.
+2. **Autofill is corrupted.** The page swaps the password for `•` characters and rebuilds the real one in a hidden variable. On each change it adds only the last character of the field, because it expects one key press at a time. When a password manager fills everything at once, most of the password is lost, even if the field looks full.
+
+### How the script fixes it
+
+- It stops the paste event before the page's handler can cancel it.
+- When a password arrives all at once, it clears the field and re-enters the password one character at a time, so the page stores all of it.
+
+The script makes no network requests, stores nothing, and never submits the form. It runs only on `https://yesonline.yes.bank.in/*`.
+
+### Install
+
+1. Install [Tampermonkey](https://www.tampermonkey.net/).
+2. Open the [raw script](https://raw.githubusercontent.com/nikhilbadyal/tamper-monkey/main/yes-bank-paste-autofill.user.js) and click **Install**. If the prompt doesn't appear, create a new script in the Tampermonkey dashboard, delete the template and paste the code in.
+3. In Chrome or Brave, open the extensions page, go to Tampermonkey → **Details**, and:
+   - turn on **Allow User Scripts** (some versions need **Developer mode** instead)
+   - under **Site access**, allow `https://yesonline.yes.bank.in/*`
+4. Reload the login page. The script should be listed in the Tampermonkey menu.
+
+### Usage
+
+1. Fill or paste your Login ID and password.
+2. Stay on the tab for about 2 seconds while the password is re-entered. Browsers slow down background tabs, so switching away makes this take much longer.
+3. On first use, click the eye icon to check the password is complete.
+4. Log in.
+
+Keep the eye icon off while filling.
+
+### Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| Menu says "Tampermonkey has no access to this page" | Allow the site under **Site access** (step 3) |
+| Script is not listed in the menu | Check it is enabled and **Allow User Scripts** is on, then reload |
+| Password is incomplete | Turn the eye icon off, clear the field, fill again and wait before switching tabs |
+| It stopped working after a bank update | The script depends on the field IDs `login_username\|input` and `login_password\|input`, which may have changed |
+
+### Testing status
+
+Checked in Brave in December 2026 using dummy text and simulated autofill events, without submitting the form.
+
+## Disclaimer
+
+This is an unofficial project, not affiliated with or endorsed by Yes Bank. Read the code before running any script on a banking site, and use it at your own risk.
