@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Yes Bank: allow paste and autofill
-// @version      1.1.0
+// @version      1.1.1
 // @description  Allows paste, password manager autofill and right-click on Yes Bank net banking
 // @match        https://yesonline.yes.bank.in/*
 // @run-at       document-start
@@ -14,6 +14,15 @@
   // The page cancels paste with an inline onpaste="return!1"; stop the event before it gets there.
   addEventListener('paste', e => {
     if ([U, P].includes(e.target.id)) e.stopImmediatePropagation();
+  }, true);
+
+  // The page registers the Login ID only when the field loses focus, which autofill does
+  // not trigger. Send that event once the fill has finished.
+  let commit;
+  addEventListener('input', e => {
+    if (e.target.id !== U || e.isTrusted) return;
+    clearTimeout(commit);
+    commit = setTimeout(() => e.target.dispatchEvent(new FocusEvent('blur')), 100);
   }, true);
 
   // The page keeps only the last character of each password change, so a value that

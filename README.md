@@ -30,15 +30,17 @@ All four banks cancel the browser's right-click menu across the whole page. Each
 
 ### The problem
 
-The Yes Bank net banking login page breaks password managers in two ways:
+The Yes Bank net banking login page breaks password managers in three ways:
 
 1. **Paste is blocked.** The Login ID and password fields have `onpaste="return!1"`, which cancels every paste.
 2. **Autofill is corrupted.** The page swaps the password for `•` characters and rebuilds the real one in a hidden variable. On each change it adds only the last character of the field, because it expects one key press at a time. When a password manager fills everything at once, most of the password is lost, even if the field looks full.
+3. **An autofilled Login ID is ignored.** The page registers the Login ID only when the field loses focus, which autofill does not trigger. The field looks filled, but login fails with "Login ID must be entered".
 
 ### How the script fixes it
 
 - It stops the paste event before the page's handler can cancel it.
 - When a password arrives all at once, it clears the field and re-enters the password one character at a time, so the page stores all of it.
+- After the Login ID is autofilled, it sends the field a `blur` event so the page registers the value.
 
 The script makes no network requests, stores nothing, and never submits the form. It runs only on `https://yesonline.yes.bank.in/*`.
 
@@ -58,6 +60,7 @@ Keep the eye icon off while filling.
 | Menu says "Tampermonkey has no access to this page" | Allow the site under **Site access** (install step 3) |
 | Script is not listed in the menu | Check it is enabled and **Allow User Scripts** is on, then reload |
 | Password is incomplete | Turn the eye icon off, clear the field, fill again and wait before switching tabs |
+| "Login ID must be entered" although the field is filled | Update the script to 1.1.1 or later |
 | It stopped working after a bank update | The script depends on the field IDs `login_username\|input` and `login_password\|input`, which may have changed |
 
 ### Testing status
