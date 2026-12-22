@@ -6,14 +6,15 @@ Userscripts for [Tampermonkey](https://www.tampermonkey.net/).
 |---|---|---|
 | [yes-bank-paste-autofill.user.js](yes-bank-paste-autofill.user.js) | `yesonline.yes.bank.in` | Allows paste and password manager autofill on the login page |
 | [hdfc-bank-allow-paste.user.js](hdfc-bank-allow-paste.user.js) | `now.hdfc.bank.in` | Allows paste on the login page |
+| [icici-bank-allow-paste.user.js](icici-bank-allow-paste.user.js) | `retailnetbanking.icici.bank.in` | Allows paste in the login password field |
 
 ## Install
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/).
-2. Open the raw script for [Yes Bank](https://raw.githubusercontent.com/nikhilbadyal/tamper-monkey/main/yes-bank-paste-autofill.user.js) or [HDFC Bank](https://raw.githubusercontent.com/nikhilbadyal/tamper-monkey/main/hdfc-bank-allow-paste.user.js) and click **Install**. If the prompt doesn't appear, create a new script in the Tampermonkey dashboard, delete the template and paste the code in.
+2. Open the raw script for [Yes Bank](https://raw.githubusercontent.com/nikhilbadyal/tamper-monkey/main/yes-bank-paste-autofill.user.js), [HDFC Bank](https://raw.githubusercontent.com/nikhilbadyal/tamper-monkey/main/hdfc-bank-allow-paste.user.js) or [ICICI Bank](https://raw.githubusercontent.com/nikhilbadyal/tamper-monkey/main/icici-bank-allow-paste.user.js) and click **Install**. If the prompt doesn't appear, create a new script in the Tampermonkey dashboard, delete the template and paste the code in.
 3. In Chrome or Brave, open the extensions page, go to Tampermonkey → **Details**, and:
    - turn on **Allow User Scripts** (some versions need **Developer mode** instead)
-   - under **Site access**, allow the bank's site: `https://yesonline.yes.bank.in/*` or `https://now.hdfc.bank.in/*`
+   - under **Site access**, allow the bank's site: `https://yesonline.yes.bank.in/*`, `https://now.hdfc.bank.in/*` or `https://retailnetbanking.icici.bank.in/*`
 4. Reload the login page. The script should be listed in the Tampermonkey menu.
 
 ## Yes Bank: allow paste and autofill
@@ -74,6 +75,22 @@ Paste or autofill as usual. Pick the **Personal Banking** or **Credit Cards/Loan
 
 Checked in Brave in December 2026 using simulated paste and autofill events with dummy text, without submitting the form.
 
+## ICICI Bank: allow paste
+
+### The problem
+
+The ICICI net banking login page cancels paste in the password field: an Angular directive (`appBlockCopyPaste`) calls `preventDefault()` on the paste event. The User ID field is not blocked, and values that are filled all at once are not corrupted.
+
+### How the script fixes it
+
+It turns that `preventDefault()` call into a no-op for paste events on the login password field. The event still reaches the page's other listeners. The OTP field is left alone.
+
+The script makes no network requests, stores nothing, and never submits the form.
+
+### Testing status
+
+Checked in Brave in December 2026 using simulated paste and autofill events with dummy text, without submitting the form.
+
 ## Disclaimer
 
-This is an unofficial project, not affiliated with or endorsed by Yes Bank or HDFC Bank. Read the code before running any script on a banking site, and use it at your own risk.
+This is an unofficial project, not affiliated with or endorsed by Yes Bank, HDFC Bank or ICICI Bank. Read the code before running any script on a banking site, and use it at your own risk.
